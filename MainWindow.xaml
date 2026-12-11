@@ -6,7 +6,31 @@
         xmlns:local="clr-namespace:_3ozISIP1624_Mizin"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
+    
     <Grid>
-        
+        <Grid.RowDefinitions>
+        <RowDefinition Height="45"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="45"/>
+        </Grid.RowDefinitions>
+    
+
+        <Frame x:Name="MainFrame" Grid.Row="1" 
+                HorizontalAlignment="Stretch"
+                VerticalContentAlignment="Stretch"
+                NavigationUIVisibility="Hidden"/>
+
+        <TextBlock x:Name="TxtDateTime" Grid.Row="2"
+               HorizontalAlignment="Right" VerticalAlignment="Center"
+               Margin="0,0,10,0" FontSize="14" />
+
+        <Button x:Name="BtnBack" Grid.Row="0" 
+                Content="Назад" 
+                HorizontalAlignment="Left" VerticalAlignment="Center"
+                Margin="10,0,0,0" 
+                Click="BtnBack_Click"
+                ToolTip="Вернуться на предыдущую страницу"/>
+
+
     </Grid>
 </Window>
