@@ -5,7 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:_3ozISIP1624_Mizin"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Система управления пользователями"
+        Height="450" Width="800"
+        Closing="Window_Closing">
+
     
     <Grid>
         <Grid.RowDefinitions>
@@ -17,16 +20,17 @@
 
         <Frame x:Name="MainFrame" Grid.Row="1" 
                 HorizontalAlignment="Stretch"
-                VerticalContentAlignment="Stretch"
-                NavigationUIVisibility="Hidden"/>
+                VerticalAlignment="Stretch"
+                NavigationUIVisibility="Hidden"
+               Navigated="MainFrame_Navigated"/>
 
         <TextBlock x:Name="TxtDateTime" Grid.Row="2"
                HorizontalAlignment="Right" VerticalAlignment="Center"
-               Margin="0,0,10,0" FontSize="14" />
+               Margin="0,0,10,0"/>
 
         <Button x:Name="BtnBack" Grid.Row="0" 
                 Content="Назад" 
-                HorizontalAlignment="Left" VerticalAlignment="Center"
+                HorizontalAlignment="Left"
                 Margin="10,0,0,0" 
                 Click="BtnBack_Click"
                 ToolTip="Вернуться на предыдущую страницу"/>

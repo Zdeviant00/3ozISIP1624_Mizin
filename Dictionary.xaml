@@ -39,9 +39,9 @@
     <!-- ===== СТИЛЬ КНОПКИ (Button) ===== -->
     <!-- Обычная кнопка (с дополнительным фоном) -->
     <Style TargetType="Button">
-        <Setter Property="Height" Value="20"/>
-        <Setter Property="Width" Value="70"/>
-        <Setter Property="Padding" Value="10, 5"/>
+        <Setter Property="Height" Value="35"/>
+        <Setter Property="Width" Value="120"/>
+        <Setter Property="Padding" Value="5, 2"/>
         <Setter Property="Margin" Value="10"/>
         <Setter Property="FontFamily" Value="Comic Sans MS"/>
         <Setter Property="FontSize" Value="14"/>
@@ -59,9 +59,11 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="5"
-                            Padding="{TemplateBinding Padding}">
+                            Padding="{TemplateBinding Padding}"
+                            TextElement.Foreground="{TemplateBinding Foreground}">
                         <ContentPresenter HorizontalAlignment="Center" 
-                                          VerticalAlignment="Center"/>
+                                          VerticalAlignment="Center"
+                                          TextElement.Foreground="{TemplateBinding Foreground}"/>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>
