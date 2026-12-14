@@ -90,6 +90,12 @@
         </Style.Triggers>
     </Style>
 
+    <!-- Широкая кнопка для длинных подписей ("Зарегистрировать") -->
+    <Style x:Key="WideButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="MinWidth" Value="170"/>
+        <Setter Property="Width" Value="Auto"/>
+    </Style>
+
     <!-- ===== СТИЛЬ ТЕКСТОВОГО ПОЛЯ (TextBox) ===== -->
     <Style TargetType="TextBox">
         <Setter Property="Height" Value="30"/>
@@ -121,7 +127,7 @@
 
     <!-- ===== СТИЛЬ ВЫПАДАЮЩЕГО СПИСКА (ComboBox) ===== -->
     <Style TargetType="ComboBox">
-        <Setter Property="Height" Value="30"/>
+        <Setter Property="MinHeight" Value="32"/>
         <Setter Property="Padding" Value="5"/>
         <Setter Property="Margin" Value="5"/>
         <Setter Property="FontFamily" Value="Comic Sans MS"/>
@@ -136,6 +142,8 @@
     <Style TargetType="ComboBoxItem">
         <Setter Property="FontFamily" Value="Comic Sans MS"/>
         <Setter Property="FontSize" Value="14"/>
+        <Setter Property="Foreground" Value="{StaticResource DefaultForeground}"/>
+        <Setter Property="Background" Value="{StaticResource MainBackground}"/>
         <Setter Property="Padding" Value="5"/>
     </Style>
 
@@ -239,7 +247,7 @@
     <!-- ===== СТИЛЬ ФРЕЙМА (Frame) ===== -->
     <Style TargetType="Frame">
         <Setter Property="Background" Value="{StaticResource MainBackground}"/>
-        <Setter Property="BorderBrush" Value="{StaticResource BorderColor}"/>
+        <Setter Property="BorderBrush" Value="{StaticResource AccentColor}"/>
         <Setter Property="BorderThickness" Value="1"/>
     </Style>
 

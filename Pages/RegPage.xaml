@@ -1,11 +1,186 @@
-﻿<Page x:Class="_3ozISIP1624_Mizin.Pages.RegPage"
+﻿<!--
+    Страница регистрации новых пользователей.
+    Поля: логин, пароль, подтверждение пароля, ФИО, роль.
+-->
+<Page x:Class="_3ozISIP1624_Mizin.Pages.RegPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Title="Регистрация">
-    <Grid>
-        <TextBlock Text="Регистрация" 
-                   HorizontalAlignment="Center" 
-                   VerticalAlignment="Center"
-                   FontSize="20"/>
-    </Grid>
+
+    <!-- Поля сверху, кнопка регистрации снизу -->
+    <DockPanel Margin="5">
+
+        <!-- Кнопка регистрации (широкая, стиль WideButton из Dictionary.xaml) -->
+        <Button x:Name="BtnRegister"
+                Content="Зарегистрировать"
+                Style="{StaticResource WideButton}"
+                DockPanel.Dock="Bottom"
+                HorizontalAlignment="Center"
+                Margin="0,5,0,0"
+                Click="BtnRegister_Click"
+                ToolTip="Зарегистрировать нового пользователя"/>
+
+        <!-- Сетка с полями ввода -->
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*" MinHeight="42"/>
+                <RowDefinition Height="*" MinHeight="42"/>
+                <RowDefinition Height="*" MinHeight="42"/>
+                <RowDefinition Height="*" MinHeight="42"/>
+                <RowDefinition Height="*" MinHeight="48"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Заголовок -->
+            <TextBlock Text="Регистрация"
+                       Grid.Row="0" Grid.ColumnSpan="2"
+                       Style="{StaticResource PageTitle}"
+                       Margin="0,0,0,0"/>
+
+            <!-- Логин -->
+            <TextBlock Text="Логин:"
+                       Grid.Row="1" Grid.Column="0"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <TextBox x:Name="TextBoxLogin"
+                     Grid.Row="1" Grid.Column="1"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Width="200"
+                     ToolTip="Введите уникальный логин">
+                <TextBox.Style>
+                    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                        <Style.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <VisualBrush AlignmentX="Left" AlignmentY="Center" Stretch="None">
+                                            <VisualBrush.Visual>
+                                                <TextBlock Text="Введите логин"
+                                                           Foreground="Gray"
+                                                           Margin="6,0,0,0"
+                                                           Padding="0"/>
+                                            </VisualBrush.Visual>
+                                        </VisualBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+
+            <!-- Пароль -->
+            <TextBlock Text="Пароль:"
+                       Grid.Row="2" Grid.Column="0"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <Grid Grid.Row="2" Grid.Column="1"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center">
+                <PasswordBox x:Name="PasswordBoxPassword"
+                             Width="200"
+                             PasswordChanged="PasswordBoxPassword_PasswordChanged"
+                             ToolTip="Пароль: минимум 6 символов, только латиница, хотя бы одна цифра"/>
+                <TextBlock x:Name="TbPasswordHint"
+                           Text="Введите пароль"
+                           IsHitTestVisible="False"
+                           Foreground="Gray"
+                           Margin="6,0,0,0"
+                           Padding="0"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Left"/>
+            </Grid>
+
+            <!-- Повтор пароля -->
+            <TextBlock Text="Повторите пароль:"
+                       Grid.Row="3" Grid.Column="0"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <Grid Grid.Row="3" Grid.Column="1"
+                  HorizontalAlignment="Left"
+                  VerticalAlignment="Center">
+                <PasswordBox x:Name="PasswordBoxConfirm"
+                             Width="200"
+                             PasswordChanged="PasswordBoxConfirm_PasswordChanged"
+                             ToolTip="Повторите пароль для подтверждения"/>
+                <TextBlock x:Name="TbConfirmHint"
+                           Text="Повторите пароль"
+                           IsHitTestVisible="False"
+                           Foreground="Gray"
+                           Margin="6,0,0,0"
+                           Padding="0"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Left"/>
+            </Grid>
+
+            <!-- ФИО -->
+            <TextBlock Text="ФИО:"
+                       Grid.Row="4" Grid.Column="0"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <TextBox x:Name="TextBoxFIO"
+                     Grid.Row="4" Grid.Column="1"
+                     HorizontalAlignment="Left"
+                     VerticalAlignment="Center"
+                     Width="200"
+                     ToolTip="Введите фамилию, имя и отчество">
+                <TextBox.Style>
+                    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                        <Style.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <VisualBrush AlignmentX="Left" AlignmentY="Center" Stretch="None">
+                                            <VisualBrush.Visual>
+                                                <TextBlock Text="Иванов Иван Иванович"
+                                                           Foreground="Gray"
+                                                           Margin="6,0,0,0"
+                                                           Padding="0"/>
+                                            </VisualBrush.Visual>
+                                        </VisualBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+
+            <!-- Роль -->
+            <TextBlock Text="Роль:"
+                       Grid.Row="5" Grid.Column="0"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <ComboBox x:Name="CmbRole"
+                      Grid.Row="5" Grid.Column="1"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Center"
+                      Width="200"
+                      MinHeight="36"
+                      VerticalContentAlignment="Center"
+                      SelectedIndex="0"
+                      Foreground="{StaticResource DefaultForeground}"
+                      ToolTip="Выберите роль пользователя">
+                <ComboBoxItem Content="Пользователь"
+                              Foreground="{StaticResource DefaultForeground}"/>
+                <ComboBoxItem Content="Администратор"
+                              Foreground="{StaticResource DefaultForeground}"/>
+            </ComboBox>
+        </Grid>
+    </DockPanel>
 </Page>
