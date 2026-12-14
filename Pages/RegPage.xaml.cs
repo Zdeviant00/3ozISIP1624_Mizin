@@ -1,5 +1,7 @@
 ﻿using System.Linq;
+using System.Text;
 using System.Text.RegularExpressions;
+using System.Security.Cryptography;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -8,7 +10,7 @@ namespace _3ozISIP1624_Mizin.Pages
     /// <summary>
     /// Страница регистрации новых пользователей.
     /// Выполняет валидацию введённых данных и записывает
-    /// нового пользователя в базу данных.
+    /// нового пользователя в базу данных с хешированным паролем.
     /// </summary>
     public partial class RegPage : Page
     {
@@ -18,9 +20,23 @@ namespace _3ozISIP1624_Mizin.Pages
         }
 
         /// <summary>
+        /// Хеширует пароль алгоритмом SHA-1.
+        /// Возвращает строку хеша в шестнадцатеричном формате.
+        /// </summary>
+        public static string GetHash(string password)
+        {
+            using (var hash = SHA1.Create())
+            {
+                return string.Concat(
+                    hash.ComputeHash(Encoding.UTF8.GetBytes(password))
+                        .Select(x => x.ToString("X2")));
+            }
+        }
+
+        /// <summary>
         /// Обработчик нажатия кнопки "Зарегистрировать".
         /// Выполняет все проверки и при их прохождении
-        /// записывает нового пользователя в БД.
+        /// записывает нового пользователя в БД с хешированным паролем.
         /// </summary>
         private void BtnRegister_Click(object sender, RoutedEventArgs e)
         {
@@ -81,23 +97,36 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // 5.5. Запись нового пользователя в БД
+            // 5.5. Получение роли из ComboBox (SelectedItem надёжнее, чем Text)
+            var roleItem = CmbRole.SelectedItem as ComboBoxItem;
+            string role = roleItem?.Content?.ToString();
+
+            if (string.IsNullOrEmpty(role))
+            {
+                MessageBox.Show("Выберите роль пользователя!",
+                    "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            // 5.6. Хеширование пароля и запись нового пользователя в БД
+            string hashedPassword = GetHash(PasswordBoxPassword.Password);
+
             Entities db = new Entities();
             User userObject = new User
             {
                 FIO = TextBoxFIO.Text,
                 Login = TextBoxLogin.Text,
-                Password = PasswordBoxPassword.Password,
-                Role = CmbRole.Text
+                Password = hashedPassword,
+                Role = role
             };
             db.User.Add(userObject);
             db.SaveChanges();
 
-            // 5.6. Сообщение об успешной регистрации
+            // 5.7. Сообщение об успешной регистрации
             MessageBox.Show("Пользователь успешно зарегистрирован!",
                 "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
 
-            // 5.7. Очистка всех полей ввода
+            // 5.8. Очистка всех полей ввода
             TextBoxLogin.Text = "";
             PasswordBoxPassword.Password = "";
             PasswordBoxConfirm.Password = "";
