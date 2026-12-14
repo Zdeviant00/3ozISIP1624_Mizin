@@ -1,0 +1,11 @@
+﻿<Page x:Class="_3ozISIP1624_Mizin.Pages.UserPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="ПОльзователь">
+    <Grid>
+        <TextBlock Text="Страница пользователя" 
+                   HorizontalAlignment="Center" 
+                   VerticalAlignment="Center"
+                   FontSize="20"/>
+    </Grid>
+</Page>

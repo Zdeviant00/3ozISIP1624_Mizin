@@ -1,0 +1,110 @@
+﻿<!-- 
+    Страница авторизации пользователей.
+    Содержит поля для ввода логина и пароля с плейсхолдерами,
+    кнопки "Войти" и "Регистрация".
+-->
+<Page x:Class="_3ozISIP1624_Mizin.Pages.AuthPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Авторизация">
+
+    <Grid>
+        <!-- Разделение страницы на 4 строки и 2 столбца -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Заголовок страницы (использует стиль PageTitle из Dictionary.xaml) -->
+        <TextBlock Text="Авторизация" 
+                   Grid.Row="0" Grid.ColumnSpan="2"
+                   Style="{StaticResource PageTitle}"/>
+
+        <!-- Подпись к полю логина -->
+        <TextBlock Text="Логин:" 
+                   Grid.Row="1" Grid.Column="0"
+                   HorizontalAlignment="Right" 
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,0"/>
+
+        <!-- Поле ввода логина с плейсхолдером -->
+        <TextBox x:Name="TextBoxLogin" 
+                 Grid.Row="1" Grid.Column="1"
+                 HorizontalAlignment="Left" 
+                 VerticalAlignment="Center"
+                 Width="200"
+                 ToolTip="Введите ваш логин">
+            <TextBox.Style>
+                <!-- Локальный стиль на основе словаря с триггером для плейсхолдера -->
+                <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                    <Style.Triggers>
+                        <Trigger Property="Text" Value="">
+                            <Setter Property="Background">
+                                <Setter.Value>
+                                    <VisualBrush AlignmentX="Left" AlignmentY="Center" Stretch="None">
+                                        <VisualBrush.Visual>
+                                            <TextBlock Text="Введите логин" 
+                                                       Foreground="Gray"
+                                                       Margin="6,0,0,0"
+                                                       Padding="0"
+                                                       VerticalAlignment="Center"/>
+                                        </VisualBrush.Visual>
+                                    </VisualBrush>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </TextBox.Style>
+        </TextBox>
+
+        <!-- Подпись к полю пароля -->
+        <TextBlock Text="Пароль:" 
+                   Grid.Row="2" Grid.Column="0"
+                   HorizontalAlignment="Right" 
+                   VerticalAlignment="Center"
+                   Margin="0,0,10,0"/>
+
+        <!-- Контейнер для PasswordBox с плейсхолдером -->
+        <Grid Grid.Row="2" Grid.Column="1" 
+              HorizontalAlignment="Left" 
+              VerticalAlignment="Center">
+            <!-- Поле ввода пароля -->
+            <PasswordBox x:Name="PasswordBoxPassword" 
+                         Width="200"
+                         PasswordChanged="PasswordBoxPassword_PasswordChanged"
+                         ToolTip="Введите ваш пароль"/>
+            <!-- Плейсхолдер пароля (скрывается при начале ввода) -->
+            <TextBlock x:Name="TbPasswordHint" 
+                       Text="Введите пароль" 
+                       IsHitTestVisible="False" 
+                       Foreground="Gray" 
+                       Padding="0"
+                       Margin="6,0,0,0"
+                       VerticalAlignment="Center"
+                       HorizontalAlignment="Left"/>
+        </Grid>
+
+        <!-- Кнопка входа в систему -->
+        <Button x:Name="BtnLogin" 
+                Content="Войти" 
+                Grid.Row="3" Grid.Column="0"
+                HorizontalAlignment="Center"
+                Click="BtnLogin_Click"
+                ToolTip="Войти в систему под своей учётной записью"/>
+
+        <!-- Кнопка перехода на страницу регистрации -->
+        <Button x:Name="BtnReg" 
+                Content="Регистрация" 
+                Grid.Row="3" Grid.Column="1"
+                HorizontalAlignment="Center"
+                Click="BtnReg_Click"
+                ToolTip="Перейти на страницу регистрации"/>
+    </Grid>
+</Page>
