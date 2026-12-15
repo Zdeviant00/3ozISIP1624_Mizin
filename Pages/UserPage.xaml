@@ -1,11 +1,94 @@
-﻿<Page x:Class="_3ozISIP1624_Mizin.Pages.UserPage"
+﻿<!-- 
+    Страница пользователя.
+    Отображает список всех пользователей в виде плиток (ListView)
+    с фотографиями, ФИО и ролью.
+    Редактирование недоступно — только просмотр, поиск и фильтрация.
+-->
+<Page x:Class="_3ozISIP1624_Mizin.Pages.UserPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-      Title="ПОльзователь">
+      Title="Пользователь">
+
     <Grid>
-        <TextBlock Text="Страница пользователя" 
-                   HorizontalAlignment="Center" 
-                   VerticalAlignment="Center"
-                   FontSize="20"/>
+        <!-- Разделение страницы: верхняя строка (поиск/фильтры) и список -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 
+            ListView с пользователями.
+            ScrollViewer.HorizontalScrollBarVisibility="Disabled" — 
+            отключает горизонтальную прокрутку, чтобы плитки переносились.
+            HorizontalContentAlignment="Center" — центрирует плитки.
+        -->
+        <ListView x:Name="ListUser" 
+                  Grid.Row="1"
+                  ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                  HorizontalContentAlignment="Center">
+
+            <!-- 
+                WrapPanel вместо стандартного StackPanel.
+                Позволяет плиткам переноситься на новую строку.
+            -->
+            <ListView.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal"
+                               HorizontalAlignment="Center"/>
+                </ItemsPanelTemplate>
+            </ListView.ItemsPanel>
+
+            <!-- Шаблон элемента списка (одна плитка пользователя) -->
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="450"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- ФИО пользователя -->
+                        <TextBlock Text="{Binding FIO}" 
+                                   Grid.Row="0"
+                                   TextWrapping="Wrap"
+                                   TextAlignment="Center"
+                                   Width="450"
+                                   FontSize="18"
+                                   FontWeight="Bold"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+
+                        <!-- Фотография пользователя -->
+                        <!-- 
+                            Binding.Path="Photo" — путь к файлу из БД.
+                            TargetNullValue — изображение по умолчанию, 
+                            если в БД поле Photo пустое.
+                        -->
+                        <Image Width="450" 
+                               Grid.Row="1"
+                               Stretch="UniformToFill"
+                               HorizontalAlignment="Center">
+                            <Image.Source>
+                                <Binding Path="Photo">
+                                    <Binding.TargetNullValue>
+                                        <ImageSource>/Resources/DefaultPhoto.png</ImageSource>
+                                    </Binding.TargetNullValue>
+                                </Binding>
+                            </Image.Source>
+                        </Image>
+
+                        <!-- Роль пользователя -->
+                        <TextBlock Text="{Binding Role}" 
+                                   Grid.Row="2"
+                                   TextAlignment="Left"
+                                   Width="450"
+                                   FontSize="18"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"/>
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
     </Grid>
 </Page>

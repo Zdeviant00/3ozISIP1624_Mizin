@@ -57,11 +57,21 @@ namespace _3ozISIP1624_Mizin.Pages
         /// <summary>
         /// Обработчик нажатия кнопки "Удалить".
         /// Удаляет выбранных пользователей из БД с запросом подтверждения.
+        /// Если ни одна запись не выделена — выводит предупреждение
+        /// и не показывает диалог подтверждения.
         /// </summary>
         private void ButtonDel_Click(object sender, RoutedEventArgs e)
         {
             // Получаем список выбранных пользователей
             var usersForRemoving = DataGridUser.SelectedItems.Cast<User>().ToList();
+
+            // Проверка: если ничего не выделено — предупреждаем и выходим
+            if (usersForRemoving.Count == 0)
+            {
+                MessageBox.Show("Выберите хотя бы одну запись для удаления!",
+                    "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
             // Запрашиваем подтверждение удаления
             if (MessageBox.Show(
