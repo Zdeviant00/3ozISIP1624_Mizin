@@ -17,15 +17,13 @@ namespace _3ozISIP1624_Mizin.Pages
 
             // Загружаем данные сразу после инициализации (по методичке)
             DataGridUser.ItemsSource = Entities.GetContext().User.ToList();
-
-            // Подписываемся на событие изменения видимости страницы
-            // (для обновления данных при возврате со страницы AddUserPage)
-            this.IsVisibleChanged += Page_IsVisibleChanged;
         }
 
         /// <summary>
         /// Обработчик изменения видимости страницы.
-        /// Обновляет данные в DataGrid при каждом отображении страницы.
+        /// Обновляет данные в DataGrid при каждом отображении страницы
+        /// (например, после возврата со страницы AddUserPage).
+        /// Подключается через XAML: IsVisibleChanged="Page_IsVisibleChanged"
         /// </summary>
         private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
