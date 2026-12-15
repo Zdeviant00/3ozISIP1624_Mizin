@@ -192,20 +192,26 @@
         <Setter Property="RowBackground" Value="{StaticResource MainBackground}"/>
         <Setter Property="AlternatingRowBackground" Value="{StaticResource SecondaryBackground}"/>
         <Setter Property="HeadersVisibility" Value="Column"/>
-        <Setter Property="GridLinesVisibility" Value="All"/>
+        <Setter Property="GridLinesVisibility" Value="Horizontal"/>
         <Setter Property="Margin" Value="10"/>
     </Style>
 
     <!-- Стиль заголовка столбца DataGrid -->
+    <!-- 
+        Padding уменьшен с "10, 5" до "5, 2", чтобы текст Comic Sans MS 14pt
+        не обрезался сверху (у шрифта большие ascenders, и padding 10px сверху
+        съедал высоту строки заголовка).
+    -->
     <Style TargetType="DataGridColumnHeader">
         <Setter Property="FontFamily" Value="Comic Sans MS"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="FontWeight" Value="Bold"/>
         <Setter Property="Background" Value="{StaticResource AccentColor}"/>
         <Setter Property="Foreground" Value="{StaticResource AccentForeground}"/>
-        <Setter Property="Padding" Value="10, 5"/>
+        <Setter Property="Padding" Value="5, 2"/>
         <Setter Property="BorderBrush" Value="{StaticResource MainBackground}"/>
         <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
     </Style>
 
     <!-- Стиль строки DataGrid -->
@@ -214,12 +220,17 @@
         <Setter Property="FontSize" Value="14"/>
     </Style>
 
-    <!-- Стиль ячейки DataGrid -->
+    <!-- 
+        Стиль ячейки DataGrid.
+        VerticalContentAlignment="Center" — центрирует содержимое ячейки по вертикали.
+        Padding="5, 0" — отступ только по горизонтали, без увеличения высоты строки.
+    -->
     <Style TargetType="DataGridCell">
         <Setter Property="FontFamily" Value="Comic Sans MS"/>
         <Setter Property="FontSize" Value="14"/>
-        <Setter Property="Padding" Value="5"/>
+        <Setter Property="Padding" Value="5, 0"/>
         <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
     </Style>
 
     <!-- ===== СТИЛЬ СПИСКА (ListView) ===== -->
@@ -288,6 +299,17 @@
         <Setter Property="Foreground" Value="{StaticResource DefaultForeground}"/>
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="5"/>
+    </Style>
+
+    <!-- ===== СТИЛЬ ТЕКСТА В ЯЧЕЙКЕ DataGrid ===== -->
+    <!-- 
+        Применяется через ElementStyle у DataGridTextColumn.
+        VerticalAlignment="Center" центрирует текст по вертикали внутри ячейки.
+        Padding="5,0" даёт отступ слева без увеличения высоты строки.
+    -->
+    <Style x:Key="CellTextStyle" TargetType="TextBlock">
+        <Setter Property="VerticalAlignment" Value="Center"/>
+        <Setter Property="Padding" Value="5,0"/>
     </Style>
 
     <!-- ===== СТИЛЬ СООБЩЕНИЯ ОБ ОШИБКЕ ===== -->

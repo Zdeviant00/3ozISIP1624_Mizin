@@ -1,11 +1,104 @@
-﻿<Page x:Class="_3ozISIP1624_Mizin.Pages.AdminPage"
+﻿<!-- 
+    Страница администратора.
+    Отображает список всех пользователей из таблицы User в DataGrid
+    с возможностью добавления, редактирования и удаления записей.
+-->
+<Page x:Class="_3ozISIP1624_Mizin.Pages.AdminPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       Title="Администратор">
+
     <Grid>
-        <TextBlock Text="Страница администратора" 
-                   HorizontalAlignment="Center" 
-                   VerticalAlignment="Center"
-                   FontSize="20"/>
+        <!-- Разделение страницы: таблица сверху, кнопки снизу -->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="377*"/>
+            <RowDefinition Height="73*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Таблица пользователей -->
+        <DataGrid x:Name="DataGridUser" 
+                  Grid.Row="0" 
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  SelectionMode="Extended"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  GridLinesVisibility="Horizontal"
+                  HeadersVisibility="Column"
+                  RowHeight="40">
+
+            <DataGrid.Columns>
+                <!-- Логин -->
+                <DataGridTextColumn Header="Логин" 
+                                    Binding="{Binding Login}" 
+                                    Width="90"
+                                    ElementStyle="{StaticResource CellTextStyle}"/>
+
+                <!-- Пароль (маскированный) -->
+                <DataGridTemplateColumn Header="Пароль" Width="110">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="********" 
+                                       ToolTip="Пароль защищён алгоритмом SHA-1"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+
+                <!-- Роль -->
+                <DataGridTextColumn Header="Роль" 
+                                    Binding="{Binding Role}" 
+                                    Width="130"
+                                    ElementStyle="{StaticResource CellTextStyle}"/>
+
+                <!-- Ф.И.О. -->
+                <DataGridTextColumn Header="Ф.И.О." 
+                                    Binding="{Binding FIO}" 
+                                    Width="*"
+                                    ElementStyle="{StaticResource CellTextStyle}"/>
+
+                <!-- Фото -->
+                <DataGridTextColumn Header="Фото" 
+                                    Binding="{Binding Photo}" 
+                                    Width="90"
+                                    ElementStyle="{StaticResource CellTextStyle}"/>
+
+                <!-- Кнопка "Редактировать" -->
+                <DataGridTemplateColumn Width="130">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button x:Name="ButtonEdit" 
+                                    Content="Редактировать"
+                                    Click="ButtonEdit_Click"
+                                    Margin="2"
+                                    Padding="5,2"
+                                    VerticalAlignment="Center"
+                                    ToolTip="Редактировать выбранного пользователя"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Кнопка добавления пользователя -->
+        <Button x:Name="ButtonAdd" 
+                Grid.Row="1" 
+                Content="Добавить" 
+                HorizontalAlignment="Left"
+                VerticalAlignment="Center"
+                Margin="10,5,0,5"
+                Click="ButtonAdd_Click"
+                ToolTip="Добавить нового пользователя"/>
+
+        <!-- Кнопка удаления пользователя -->
+        <Button x:Name="ButtonDel" 
+                Grid.Row="1" 
+                Content="Удалить" 
+                HorizontalAlignment="Right"
+                VerticalAlignment="Center"
+                Margin="0,5,10,5"
+                Click="ButtonDel_Click"
+                ToolTip="Удалить выбранных пользователей"/>
     </Grid>
 </Page>

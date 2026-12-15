@@ -1,28 +1,95 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace _3ozISIP1624_Mizin.Pages
 {
     /// <summary>
-    /// Логика взаимодействия для AdminPage.xaml
+    /// Страница администратора.
+    /// Отображает список всех пользователей из БД в DataGrid
+    /// и предоставляет функции добавления, редактирования и удаления.
     /// </summary>
     public partial class AdminPage : Page
     {
         public AdminPage()
         {
             InitializeComponent();
+
+            // Загружаем данные сразу после инициализации (по методичке)
+            DataGridUser.ItemsSource = Entities.GetContext().User.ToList();
+
+            // Подписываемся на событие изменения видимости страницы
+            // (для обновления данных при возврате со страницы AddUserPage)
+            this.IsVisibleChanged += Page_IsVisibleChanged;
+        }
+
+        /// <summary>
+        /// Обработчик изменения видимости страницы.
+        /// Обновляет данные в DataGrid при каждом отображении страницы.
+        /// </summary>
+        private void Page_IsVisibleChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            if (Visibility == Visibility.Visible)
+            {
+                // Перезагружаем все сущности в контексте
+                Entities.GetContext().ChangeTracker.Entries().ToList().ForEach(x => x.Reload());
+                // Обновляем источник данных DataGrid
+                DataGridUser.ItemsSource = Entities.GetContext().User.ToList();
+            }
+        }
+
+        /// <summary>
+        /// Обработчик нажатия кнопки "Добавить".
+        /// Переход на страницу AddUserPage для добавления нового пользователя.
+        /// </summary>
+        private void ButtonAdd_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AddUserPage(null));
+        }
+
+        /// <summary>
+        /// Обработчик нажатия кнопки "Редактировать" в строке DataGrid.
+        /// Переход на страницу AddUserPage с передачей выбранного пользователя.
+        /// </summary>
+        private void ButtonEdit_Click(object sender, RoutedEventArgs e)
+        {
+            NavigationService.Navigate(new AddUserPage((sender as Button).DataContext as User));
+        }
+
+        /// <summary>
+        /// Обработчик нажатия кнопки "Удалить".
+        /// Удаляет выбранных пользователей из БД с запросом подтверждения.
+        /// </summary>
+        private void ButtonDel_Click(object sender, RoutedEventArgs e)
+        {
+            // Получаем список выбранных пользователей
+            var usersForRemoving = DataGridUser.SelectedItems.Cast<User>().ToList();
+
+            // Запрашиваем подтверждение удаления
+            if (MessageBox.Show(
+                $"Вы точно хотите удалить записей в количестве {usersForRemoving.Count()} элементов?",
+                "Внимание",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question) == MessageBoxResult.Yes)
+            {
+                try
+                {
+                    // Удаляем выбранных пользователей
+                    Entities.GetContext().User.RemoveRange(usersForRemoving);
+                    Entities.GetContext().SaveChanges();
+
+                    MessageBox.Show("Данные успешно удалены!",
+                        "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
+
+                    // Обновляем таблицу
+                    DataGridUser.ItemsSource = Entities.GetContext().User.ToList();
+                }
+                catch (System.Exception ex)
+                {
+                    MessageBox.Show(ex.Message.ToString(),
+                        "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
         }
     }
 }
