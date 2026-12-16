@@ -2,7 +2,8 @@
     Страница пользователя.
     Отображает список всех пользователей в виде плиток (ListView)
     с фотографиями, ФИО и ролью.
-    Редактирование недоступно — только просмотр, поиск и фильтрация.
+    Содержит панель поиска по ФИО, сортировки и фильтрации по роли.
+    Редактирование недоступно — только просмотр.
 -->
 <Page x:Class="_3ozISIP1624_Mizin.Pages.UserPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -10,27 +11,113 @@
       Title="Пользователь">
 
     <Grid>
-        <!-- Разделение страницы: верхняя строка (поиск/фильтры) и список -->
+        <!-- Разделение: верхняя строка (поиск/фильтры), средняя (список) -->
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
         <!-- 
-            ListView с пользователями.
+            Верхняя панель поиска и фильтрации.
+            WrapPanel переносит элементы на новую строку при узком окне.
+            Стили TextBox, ComboBox, CheckBox, Button подхватываются из Dictionary.xaml.
+        -->
+        <WrapPanel Grid.Row="0" Margin="5,5,5,0">
+
+            <!-- Подпись к полю поиска -->
+            <TextBlock Text="Поиск по ФИО:" 
+                       VerticalAlignment="Center"
+                       Margin="5,0,5,0"/>
+
+            <!-- Поле поиска по ФИО с плейсхолдером -->
+            <TextBox x:Name="TextBoxSearch" 
+                     Width="220"
+                     VerticalAlignment="Center"
+                     TextChanged="TextBoxSearch_TextChanged"
+                     ToolTip="Введите часть ФИО для поиска">
+                <TextBox.Style>
+                    <Style TargetType="TextBox" BasedOn="{StaticResource {x:Type TextBox}}">
+                        <Style.Triggers>
+                            <Trigger Property="Text" Value="">
+                                <Setter Property="Background">
+                                    <Setter.Value>
+                                        <VisualBrush AlignmentX="Left" AlignmentY="Center" Stretch="None">
+                                            <VisualBrush.Visual>
+                                                <TextBlock Text="Иванов Иван Иванович" 
+                                                           Foreground="Gray" 
+                                                           FontFamily="Comic Sans MS" 
+                                                           FontSize="14" 
+                                                           Padding="5"/>
+                                            </VisualBrush.Visual>
+                                        </VisualBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBox.Style>
+            </TextBox>
+
+            <!-- Подпись к сортировке -->
+            <TextBlock Text="Сортировка:" 
+                       VerticalAlignment="Center"
+                       Margin="15,0,5,0"/>
+
+            <!-- ComboBox для сортировки по ФИО -->
+            <ComboBox x:Name="CmbSorting" 
+                      Width="160"
+                      VerticalAlignment="Center"
+                      SelectionChanged="CmbSorting_SelectionChanged"
+                      ToolTip="Выберите порядок сортировки по ФИО">
+                <ComboBoxItem Content="По возрастанию"/>
+                <ComboBoxItem Content="По убыванию"/>
+            </ComboBox>
+
+            <!-- 
+                CheckBox для фильтрации по роли.
+                VerticalContentAlignment="Center" выравнивает текст "Только пользователи"
+                относительно квадратика по центру (локальное переопределение, без изменения словаря).
+            -->
+            <CheckBox x:Name="ChkOnlyUsers" 
+                      Content="Только пользователи"
+                      VerticalAlignment="Center"
+                      VerticalContentAlignment="Center"
+                      Margin="15,0,0,0"
+                      Checked="ChkOnlyUsers_Changed"
+                      Unchecked="ChkOnlyUsers_Changed"
+                      ToolTip="Показать только пользователей с ролью 'Пользователь'"/>
+
+            <!-- Кнопка сброса фильтров -->
+            <Button x:Name="ButtonClear" 
+                    Content="Очистить"
+                    VerticalAlignment="Center"
+                    Margin="15,0,0,0"
+                    Click="ButtonClear_Click"
+                    ToolTip="Сбросить поиск, сортировку и фильтр"/>
+        </WrapPanel>
+
+        <!-- 
+            ListView с пользователями в виде плиток.
             ScrollViewer.HorizontalScrollBarVisibility="Disabled" — 
-            отключает горизонтальную прокрутку, чтобы плитки переносились.
+            отключает горизонтальную прокрутку, чтобы WrapPanel переносил плитки.
             HorizontalContentAlignment="Center" — центрирует плитки.
+            Стиль ListView подхватывается из Dictionary.xaml.
+            Padding у ListViewItem переопределён локально (2 вместо 10 из словаря),
+            чтобы карточки не были слишком вытянуты по вертикали.
         -->
         <ListView x:Name="ListUser" 
                   Grid.Row="1"
                   ScrollViewer.HorizontalScrollBarVisibility="Disabled"
                   HorizontalContentAlignment="Center">
 
-            <!-- 
-                WrapPanel вместо стандартного StackPanel.
-                Позволяет плиткам переноситься на новую строку.
-            -->
+            <!-- Локальное переопределение Padding у ListViewItem -->
+            <ListView.ItemContainerStyle>
+                <Style TargetType="ListViewItem" BasedOn="{StaticResource {x:Type ListViewItem}}">
+                    <Setter Property="Padding" Value="2"/>
+                </Style>
+            </ListView.ItemContainerStyle>
+
+            <!-- WrapPanel — плитки переносятся на новую строку -->
             <ListView.ItemsPanel>
                 <ItemsPanelTemplate>
                     <WrapPanel Orientation="Horizontal"
@@ -38,54 +125,56 @@
                 </ItemsPanelTemplate>
             </ListView.ItemsPanel>
 
-            <!-- Шаблон элемента списка (одна плитка пользователя) -->
+            <!-- Шаблон одной плитки пользователя -->
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Grid Margin="10">
+                    <!-- 
+                        Ширина карточки 130px — 4 карточки в ряд в окне 800px.
+                        Три строки фиксированной высоты:
+                        - ФИО: 35px, прижато к верху (VerticalAlignment="Top")
+                        - Фото: 90px
+                        - Роль: 25px, прижато к низу (VerticalAlignment="Bottom")
+                        Благодаря фиксированной высоте строк все карточки одинакового размера,
+                        а ФИО и роль не "скачут" при разной длине текста.
+                    -->
+                    <Grid Width="130">
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="Auto"/>
-                            <RowDefinition Height="450"/>
-                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="90"/>
+                            <RowDefinition Height="25"/>
                         </Grid.RowDefinitions>
 
-                        <!-- ФИО пользователя -->
+                        <!-- ФИО пользователя: прижато к верху карточки -->
                         <TextBlock Text="{Binding FIO}" 
                                    Grid.Row="0"
                                    TextWrapping="Wrap"
                                    TextAlignment="Center"
-                                   Width="450"
-                                   FontSize="18"
+                                   FontSize="12"
                                    FontWeight="Bold"
+                                   Margin="0"
                                    HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"/>
+                                   VerticalAlignment="Top"/>
 
-                        <!-- Фотография пользователя -->
                         <!-- 
-                            Binding.Path="Photo" — путь к файлу из БД.
-                            TargetNullValue — изображение по умолчанию, 
-                            если в БД поле Photo пустое.
+                            Фотография пользователя.
+                            Простой Binding — обработка NULL делается в коде (UserPage.xaml.cs).
                         -->
-                        <Image Width="450" 
+                        <Image Source="{Binding Photo}"
+                               Width="90"
+                               Height="90"
                                Grid.Row="1"
                                Stretch="UniformToFill"
-                               HorizontalAlignment="Center">
-                            <Image.Source>
-                                <Binding Path="Photo">
-                                    <Binding.TargetNullValue>
-                                        <ImageSource>/Resources/DefaultPhoto.png</ImageSource>
-                                    </Binding.TargetNullValue>
-                                </Binding>
-                            </Image.Source>
-                        </Image>
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
 
-                        <!-- Роль пользователя -->
+                        <!-- Роль пользователя: прижата к низу карточки -->
                         <TextBlock Text="{Binding Role}" 
                                    Grid.Row="2"
-                                   TextAlignment="Left"
-                                   Width="450"
-                                   FontSize="18"
+                                   TextAlignment="Center"
+                                   FontSize="12"
+                                   Margin="0"
                                    HorizontalAlignment="Center"
-                                   VerticalAlignment="Center"/>
+                                   VerticalAlignment="Bottom"/>
                     </Grid>
                 </DataTemplate>
             </ListView.ItemTemplate>
