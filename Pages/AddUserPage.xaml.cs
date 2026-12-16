@@ -66,8 +66,9 @@ namespace _3ozISIP1624_Mizin.Pages
             if (string.IsNullOrWhiteSpace(_currentUser.Login))
                 errors.AppendLine("Укажите логин!");
 
-            // Пароль проверяем через PasswordBox, так как Binding с ним не работает
-            if (string.IsNullOrWhiteSpace(PasswordBoxPassword.Password))
+            // Пароль обязателен только при добавлении нового пользователя.
+            // При редактировании пароль можно не менять — тогда сохранится старый хеш из БД.
+            if (_currentUser.ID == 0 && string.IsNullOrWhiteSpace(PasswordBoxPassword.Password))
                 errors.AppendLine("Укажите пароль!");
 
             if ((_currentUser.Role == null) || (CmbRole.Text == ""))
@@ -86,8 +87,13 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // Хешируем пароль перед сохранением (как на Шаге 6)
-            _currentUser.Password = GetHash(PasswordBoxPassword.Password);
+            // Хешируем пароль только если он введён.
+            // При добавлении пароль всегда введён (проверено выше).
+            // При редактировании, если поле пустое — старый хеш в БД не меняется.
+            if (!string.IsNullOrWhiteSpace(PasswordBoxPassword.Password))
+            {
+                _currentUser.Password = GetHash(PasswordBoxPassword.Password);
+            }
 
             // Если ID=0 — это новый пользователь, добавляем в БД
             if (_currentUser.ID == 0)
