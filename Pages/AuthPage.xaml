@@ -1,7 +1,7 @@
 ﻿<!-- 
     Страница авторизации пользователей.
     Содержит поля для ввода логина и пароля с плейсхолдерами,
-    кнопки "Войти" и "Регистрация".
+    кнопки "Вход" и "Регистрация".
 -->
 <Page x:Class="_3ozISIP1624_Mizin.Pages.AuthPage"
       xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
@@ -9,11 +9,19 @@
       Title="Авторизация">
 
     <Grid>
-        <!-- Разделение страницы на 4 строки и 2 столбца -->
+        <!-- 
+            Разделение страницы на 6 строк и 2 столбца.
+            Первая и последняя строки — пустые (Height="*"),
+            они растягиваются и центрируют содержимое по вертикали.
+            Строки с заголовком, полями и кнопками — Auto,
+            занимают ровно столько, сколько нужно контенту.
+        -->
         <Grid.RowDefinitions>
             <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
@@ -23,19 +31,19 @@
 
         <!-- Заголовок страницы (использует стиль PageTitle из Dictionary.xaml) -->
         <TextBlock Text="Авторизация" 
-                   Grid.Row="0" Grid.ColumnSpan="2"
+                   Grid.Row="1" Grid.ColumnSpan="2"
                    Style="{StaticResource PageTitle}"/>
 
         <!-- Подпись к полю логина -->
         <TextBlock Text="Логин:" 
-                   Grid.Row="1" Grid.Column="0"
+                   Grid.Row="2" Grid.Column="0"
                    HorizontalAlignment="Right" 
                    VerticalAlignment="Center"
                    Margin="0,0,10,0"/>
 
         <!-- Поле ввода логина с плейсхолдером -->
         <TextBox x:Name="TextBoxLogin" 
-                 Grid.Row="1" Grid.Column="1"
+                 Grid.Row="2" Grid.Column="1"
                  HorizontalAlignment="Left" 
                  VerticalAlignment="Center"
                  Width="200"
@@ -66,13 +74,13 @@
 
         <!-- Подпись к полю пароля -->
         <TextBlock Text="Пароль:" 
-                   Grid.Row="2" Grid.Column="0"
+                   Grid.Row="3" Grid.Column="0"
                    HorizontalAlignment="Right" 
                    VerticalAlignment="Center"
                    Margin="0,0,10,0"/>
 
         <!-- Контейнер для PasswordBox с плейсхолдером -->
-        <Grid Grid.Row="2" Grid.Column="1" 
+        <Grid Grid.Row="3" Grid.Column="1" 
               HorizontalAlignment="Left" 
               VerticalAlignment="Center">
             <!-- Поле ввода пароля -->
@@ -91,20 +99,30 @@
                        HorizontalAlignment="Left"/>
         </Grid>
 
-        <!-- Кнопка входа в систему -->
-        <Button x:Name="BtnLogin" 
-                Content="Войти" 
-                Grid.Row="3" Grid.Column="0"
-                HorizontalAlignment="Center"
-                Click="BtnLogin_Click"
-                ToolTip="Войти в систему под своей учётной записью"/>
+        <!-- 
+            Вертикальная панель с кнопками "Вход" и "Регистрация".
+            Расположена под полями ввода, центрирована по горизонтали.
+            Зазор между кнопками обеспечивается Margin="10" из стиля Button.
+        -->
+        <StackPanel Grid.Row="4" Grid.ColumnSpan="2"
+                    Orientation="Vertical"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Top"
+                    Margin="0,10,0,0">
 
-        <!-- Кнопка перехода на страницу регистрации -->
-        <Button x:Name="BtnReg" 
-                Content="Регистрация" 
-                Grid.Row="3" Grid.Column="1"
-                HorizontalAlignment="Center"
-                Click="BtnReg_Click"
-                ToolTip="Перейти на страницу регистрации"/>
+            <!-- Кнопка входа в систему -->
+            <Button x:Name="BtnLogin" 
+                    Content="Вход" 
+                    HorizontalAlignment="Center"
+                    Click="BtnLogin_Click"
+                    ToolTip="Войти в систему под своей учётной записью"/>
+
+            <!-- Кнопка перехода на страницу регистрации -->
+            <Button x:Name="BtnReg" 
+                    Content="Регистрация" 
+                    HorizontalAlignment="Center"
+                    Click="BtnReg_Click"
+                    ToolTip="Перейти на страницу регистрации"/>
+        </StackPanel>
     </Grid>
 </Page>
