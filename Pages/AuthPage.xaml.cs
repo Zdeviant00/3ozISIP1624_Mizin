@@ -8,11 +8,12 @@ namespace _3ozISIP1624_Mizin.Pages
 {
     /// <summary>
     /// Страница авторизации пользователей.
-    /// Проверяет учётные данные (с хешированием пароля) и осуществляет переход
-    /// на страницу в зависимости от роли.
     /// </summary>
     public partial class AuthPage : Page
     {
+        /// <summary>
+        /// Инициализирует страницу и подписывается на событие загрузки.
+        /// </summary>
         public AuthPage()
         {
             InitializeComponent();
@@ -20,9 +21,10 @@ namespace _3ozISIP1624_Mizin.Pages
         }
 
         /// <summary>
-        /// Обработчик события загрузки страницы.
-        /// Очищает поля ввода при каждом отображении страницы.
+        /// Очищает поля ввода при каждом показе страницы.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события загрузки.</param>
         private void AuthPage_Loaded(object sender, RoutedEventArgs e)
         {
             TextBoxLogin.Text = "";
@@ -30,9 +32,10 @@ namespace _3ozISIP1624_Mizin.Pages
         }
 
         /// <summary>
-        /// Хеширует пароль алгоритмом SHA-1.
-        /// Возвращает строку хеша в шестнадцатеричном формате.
+        /// Вычисляет SHA-1 хеш пароля в шестнадцатеричном виде.
         /// </summary>
+        /// <param name="password">Пароль в открытом виде.</param>
+        /// <returns>Строка хеша в верхнем регистре.</returns>
         public static string GetHash(string password)
         {
             using (var hash = SHA1.Create())
@@ -44,10 +47,10 @@ namespace _3ozISIP1624_Mizin.Pages
         }
 
         /// <summary>
-        /// Обработчик нажатия кнопки "Войти".
-        /// Проверяет заполненность полей и наличие пользователя в БД.
-        /// Пароль хешируется перед сравнением с хранящимся в БД.
+        /// Проверяет логин и пароль и переходит на страницу по роли пользователя.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия.</param>
         private void BtnLogin_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrEmpty(TextBoxLogin.Text) ||
@@ -58,9 +61,7 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // Хешируем пароль ДО LINQ-запроса.
-            // Вызов GetHash() внутри FirstOrDefault() вызывает NotSupportedException,
-            // так как Entity Framework не может транслировать его в SQL.
+            
             string hashedPassword = GetHash(PasswordBoxPassword.Password);
 
             var user = Entities.GetContext().User
@@ -85,16 +86,20 @@ namespace _3ozISIP1624_Mizin.Pages
         }
 
         /// <summary>
-        /// Обработчик нажатия кнопки "Регистрация".
+        /// Переходит на страницу регистрации.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия.</param>
         private void BtnReg_Click(object sender, RoutedEventArgs e)
         {
             NavigationService.Navigate(new RegPage());
         }
 
         /// <summary>
-        /// Скрытие плейсхолдера пароля при начале ввода.
+        /// Скрывает плейсхолдер пароля, когда поле не пустое.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события изменения пароля.</param>
         private void PasswordBoxPassword_PasswordChanged(object sender, RoutedEventArgs e)
         {
             TbPasswordHint.Visibility = PasswordBoxPassword.Password.Length > 0

@@ -8,21 +8,23 @@ using System.Windows.Controls;
 namespace _3ozISIP1624_Mizin.Pages
 {
     /// <summary>
-    /// Страница регистрации новых пользователей.
-    /// Выполняет валидацию введённых данных и записывает
-    /// нового пользователя в базу данных с хешированным паролем.
+    /// Страница регистрации нового пользователя.
     /// </summary>
     public partial class RegPage : Page
     {
+        /// <summary>
+        /// Инициализирует страницу.
+        /// </summary>
         public RegPage()
         {
             InitializeComponent();
         }
 
         /// <summary>
-        /// Хеширует пароль алгоритмом SHA-1.
-        /// Возвращает строку хеша в шестнадцатеричном формате.
+        /// Вычисляет SHA-1 хеш пароля в шестнадцатеричном виде.
         /// </summary>
+        /// <param name="password">Пароль в открытом виде.</param>
+        /// <returns>Строка хеша в верхнем регистре.</returns>
         public static string GetHash(string password)
         {
             using (var hash = SHA1.Create())
@@ -34,13 +36,12 @@ namespace _3ozISIP1624_Mizin.Pages
         }
 
         /// <summary>
-        /// Обработчик нажатия кнопки "Зарегистрировать".
-        /// Выполняет все проверки и при их прохождении
-        /// записывает нового пользователя в БД с хешированным паролем.
+        /// Проверяет данные, создаёт пользователя и сохраняет его в БД.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия.</param>
         private void BtnRegister_Click(object sender, RoutedEventArgs e)
         {
-            // 5.1. Проверка заполненности всех полей
             if (string.IsNullOrEmpty(TextBoxLogin.Text) ||
                 string.IsNullOrEmpty(PasswordBoxPassword.Password) ||
                 string.IsNullOrEmpty(PasswordBoxConfirm.Password) ||
@@ -51,7 +52,6 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // 5.2. Проверка уникальности логина
             var existingUser = Entities.GetContext().User
                 .FirstOrDefault(u => u.Login == TextBoxLogin.Text);
 
@@ -62,10 +62,8 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // 5.3. Проверка формата пароля
             string password = PasswordBoxPassword.Password;
 
-            // Проверка 1: минимум 6 символов
             if (password.Length < 6)
             {
                 MessageBox.Show("Пароль должен содержать не менее 6 символов!",
@@ -73,7 +71,7 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // Проверка 2: только английская раскладка (латиница, цифры, спецсимволы)
+            // только латиница, цифры и спецсимволы
             if (!Regex.IsMatch(password, @"^[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};':""\\|,.<>\/?]*$"))
             {
                 MessageBox.Show("Пароль должен содержать только символы английской раскладки!",
@@ -81,7 +79,6 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // Проверка 3: хотя бы одна цифра
             if (!Regex.IsMatch(password, @"\d"))
             {
                 MessageBox.Show("Пароль должен содержать хотя бы одну цифру!",
@@ -89,7 +86,6 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // 5.4. Проверка совпадения паролей
             if (PasswordBoxPassword.Password != PasswordBoxConfirm.Password)
             {
                 MessageBox.Show("Пароли не совпадают!",
@@ -97,7 +93,6 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // 5.5. Получение роли из ComboBox (SelectedItem надёжнее, чем Text)
             var roleItem = CmbRole.SelectedItem as ComboBoxItem;
             string role = roleItem?.Content?.ToString();
 
@@ -108,7 +103,6 @@ namespace _3ozISIP1624_Mizin.Pages
                 return;
             }
 
-            // 5.6. Хеширование пароля и запись нового пользователя в БД
             string hashedPassword = GetHash(PasswordBoxPassword.Password);
 
             Entities db = new Entities();
@@ -122,11 +116,9 @@ namespace _3ozISIP1624_Mizin.Pages
             db.User.Add(userObject);
             db.SaveChanges();
 
-            // 5.7. Сообщение об успешной регистрации
             MessageBox.Show("Пользователь успешно зарегистрирован!",
                 "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
 
-            // 5.8. Очистка всех полей ввода
             TextBoxLogin.Text = "";
             PasswordBoxPassword.Password = "";
             PasswordBoxConfirm.Password = "";
@@ -135,8 +127,10 @@ namespace _3ozISIP1624_Mizin.Pages
         }
 
         /// <summary>
-        /// Скрытие плейсхолдера пароля при начале ввода.
+        /// Скрывает плейсхолдер пароля, когда поле не пустое.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события изменения пароля.</param>
         private void PasswordBoxPassword_PasswordChanged(object sender, RoutedEventArgs e)
         {
             TbPasswordHint.Visibility = PasswordBoxPassword.Password.Length > 0
@@ -145,8 +139,10 @@ namespace _3ozISIP1624_Mizin.Pages
         }
 
         /// <summary>
-        /// Скрытие плейсхолдера подтверждения пароля при начале ввода.
+        /// Скрывает плейсхолдер подтверждения пароля, когда поле не пустое.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события изменения пароля.</param>
         private void PasswordBoxConfirm_PasswordChanged(object sender, RoutedEventArgs e)
         {
             TbConfirmHint.Visibility = PasswordBoxConfirm.Password.Length > 0

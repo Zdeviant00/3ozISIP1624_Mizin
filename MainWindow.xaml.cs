@@ -7,25 +7,23 @@ using System.Windows.Threading;
 namespace _3ozISIP1624_Mizin
 {
     /// <summary>
-    /// Главное окно приложения "Система управления пользователями".
-    /// Содержит Frame для навигации между страницами,
-    /// кнопку "Назад" и отображение текущей даты/времени.
+    /// Главное окно приложения. Хранит Frame навигации, кнопку «Назад»
+    /// и отображает текущие дату и время.
     /// </summary>
     public partial class MainWindow : Window
     {
         /// <summary>
-        /// Таймер для обновления даты и времени в нижней строке окна.
+        /// Таймер обновления даты и времени.
         /// </summary>
         private DispatcherTimer timer;
 
         /// <summary>
-        /// Инициализация главного окна: запуск таймера и установка начального времени.
+        /// Инициализирует окно, запускает таймер и сразу обновляет дату/время.
         /// </summary>
         public MainWindow()
         {
             InitializeComponent();
 
-            // Настройка таймера для даты и времени
             timer = new DispatcherTimer();
             timer.Interval = TimeSpan.FromSeconds(1);
             timer.Tick += Timer_Tick;
@@ -35,9 +33,10 @@ namespace _3ozISIP1624_Mizin
         }
 
         /// <summary>
-        /// Обработчик события закрытия окна.
-        /// Запрашивает у пользователя подтверждение перед выходом.
+        /// Запрашивает подтверждение перед закрытием окна.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события закрытия.</param>
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
             var result = MessageBox.Show(
@@ -51,34 +50,34 @@ namespace _3ozISIP1624_Mizin
         }
 
         /// <summary>
-        /// Обработчик события навигации Frame.
-        /// Обновляет заголовок окна и видимость кнопки "Назад".
+        /// Обновляет заголовок окна и видимость кнопки «Назад» при переходе на страницу.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события навигации.</param>
         private void MainFrame_Navigated(object sender, NavigationEventArgs e)
         {
-            // Проверяем, что контент является страницей
             if (e.Content is Page page)
             {
-                // Устанавливаем заголовок окна
                 Title = $"3ozISIP1624_Mizin — {page.Title}";
             }
 
-            // Показываем/скрываем кнопку "Назад"
             BtnBack.Visibility = MainFrame.CanGoBack
                 ? Visibility.Visible
                 : Visibility.Collapsed;
         }
 
         /// <summary>
-        /// Обработчик тика таймера — обновляет дату и время.
+        /// Обновляет дату и время по тику таймера.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события таймера.</param>
         private void Timer_Tick(object sender, EventArgs e)
         {
             UpdateDateTime();
         }
 
         /// <summary>
-        /// Обновляет текст в TextBlock текущей датой и временем.
+        /// Записывает текущую дату и время в <see cref="TxtDateTime"/>.
         /// </summary>
         private void UpdateDateTime()
         {
@@ -86,9 +85,10 @@ namespace _3ozISIP1624_Mizin
         }
 
         /// <summary>
-        /// Обработчик нажатия кнопки "Назад".
         /// Возвращает на предыдущую страницу в Frame.
         /// </summary>
+        /// <param name="sender">Источник события.</param>
+        /// <param name="e">Аргументы события нажатия.</param>
         private void BtnBack_Click(object sender, RoutedEventArgs e)
         {
             if (MainFrame.CanGoBack)
