@@ -48,6 +48,7 @@ namespace _3ozISIP1624_Mizin.Pages
 
         /// <summary>
         /// Проверяет логин и пароль и переходит на страницу по роли пользователя.
+        /// Поддерживает пароли как в виде SHA-1 хеша, так и в открытом виде.
         /// </summary>
         /// <param name="sender">Источник события.</param>
         /// <param name="e">Аргументы события нажатия.</param>
@@ -66,7 +67,8 @@ namespace _3ozISIP1624_Mizin.Pages
 
             var user = Entities.GetContext().User
                 .FirstOrDefault(u => u.Login == TextBoxLogin.Text
-                                  && u.Password == hashedPassword);
+                                  && (u.Password == hashedPassword
+                                      || u.Password == PasswordBoxPassword.Password));
 
             if (user != null)
             {
