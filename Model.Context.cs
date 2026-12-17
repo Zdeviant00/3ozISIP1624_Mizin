@@ -12,48 +12,19 @@ namespace _3ozISIP1624_Mizin
     using System;
     using System.Data.Entity;
     using System.Data.Entity.Infrastructure;
-
-    /// <summary>
-    /// Контекст базы данных приложения.
-    /// </summary>
-    public partial class Entities : DbContext
+    
+    public partial class Entities1 : DbContext
     {
-        /// <summary>
-        /// Единственный экземпляр контекста (Singleton).
-        /// </summary>
-        private static Entities _context;
-
-        /// <summary>
-        /// Возвращает общий экземпляр контекста, создавая его при первом обращении.
-        /// </summary>
-        /// <returns>Экземпляр <see cref="Entities"/>.</returns>
-        public static Entities GetContext()
-        {
-            if (_context == null)
-                _context = new Entities();
-            return _context;
-        }
-
-        /// <summary>
-        /// Создаёт контекст с именем строки подключения «Entities».
-        /// </summary>
-        public Entities()
-            : base("name=Entities")
+        public Entities1()
+            : base("name=Entities1")
         {
         }
-
-        /// <summary>
-        /// Запрещает использование подхода Code First для этой модели.
-        /// </summary>
-        /// <param name="modelBuilder">Построитель модели.</param>
+    
         protected override void OnModelCreating(DbModelBuilder modelBuilder)
         {
             throw new UnintentionalCodeFirstException();
         }
-
-        /// <summary>
-        /// Таблица пользователей.
-        /// </summary>
+    
         public virtual DbSet<User> User { get; set; }
     }
 }

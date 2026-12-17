@@ -5,7 +5,7 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="c373a23a58174c939653203d14f82494" Name="Diagram1">
-        <EntityTypeShape EntityType="ozISIP1624_MizinModel.User" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="ozISIP1624_MizinModel.User" Width="1.5" PointX="10" PointY="2" IsExpanded="true" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
