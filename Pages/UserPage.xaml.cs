@@ -1,4 +1,6 @@
-﻿using System.Linq;
+﻿using System;
+using System.IO;
+using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 
@@ -48,6 +50,11 @@ namespace _3ozISIP1624_Mizin.Pages
                 if (string.IsNullOrWhiteSpace(user.Photo))
                 {
                     user.Photo = DefaultPhotoPath;
+                }
+                else if (!Path.IsPathRooted(user.Photo))
+                {
+                    // Относительный путь -> абсолютный относительно папки приложения
+                    user.Photo = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, user.Photo);
                 }
             }
 
