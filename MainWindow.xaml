@@ -41,4 +41,4 @@
                 Click="BtnBack_Click"
                 ToolTip="Вернуться на предыдущую страницу"/>
     </Grid>
-</Window>
+</Window> 
