@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="../TransportTask/TransportTask.csproj" />
-  <Project Path="3ozISIP1624_Mizin.csproj" />
+  <Project Path="3ozISIP1624_Mizin.csproj" Id="179f40e2-aff3-4a75-bfae-ee8005afcece" />
+  <Project Path="TransportTask/TransportTask.csproj" Id="961d8ffd-4acf-49d5-9bc2-ad29c14beab8" />
 </Solution>
